@@ -1,0 +1,113 @@
+@import './tokens/design-tokens.css';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--ink-primary);
+  background-color: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+.mono, [data-type="grade"], [data-type="weight"],
+[data-type="price"], [data-type="coordinate"], [data-type="id"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: oklch(0.62 0.13 62 / 0.3);
+  color: var(--ink-primary);
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--bg-edge); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topographic line texture */
+.texture-topo {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 23px,
+    oklch(0.30 0.012 258 / 0.25) 24px
+  );
+}
+
+/* Strata horizontal layer divider */
+.strata-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bg-edge) 15%, var(--bg-edge) 85%, transparent);
+}
+
+/* Seismograph sync pulse */
+@keyframes seismograph {
+  0%  { transform: scaleY(0.3); }
+  15% { transform: scaleY(1.0); }
+  30% { transform: scaleY(0.5); }
+  45% { transform: scaleY(0.8); }
+  60% { transform: scaleY(0.2); }
+  75% { transform: scaleY(0.7); }
+  100%{ transform: scaleY(0.3); }
+}
+
+/* Drill-down page transition */
+@keyframes drill-in {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Strata layer emergence */
+@keyframes strata-emerge {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-sync {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+@keyframes confidence-ripple {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  100% { transform: scale(2.0); opacity: 0;   }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
